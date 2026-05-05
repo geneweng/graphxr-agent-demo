@@ -10,10 +10,12 @@ The original post showed a senior analyst doing manual visual investigation on t
 
 | File | Purpose |
 |---|---|
-| [`demo-scenarios.md`](./demo-scenarios.md) | Seven proposed demo scenarios, each contrasting the manual GraphXR workflow against what the agent automates. Suggested 15-minute demo order at the bottom. |
+| [`demo-scenarios.md`](./demo-scenarios.md) | Eight proposed demo scenarios, each contrasting the manual GraphXR workflow against what the agent automates. Suggested 15-minute demo order at the bottom. |
 | [`demo-scenario-1-script.md`](./demo-scenario-1-script.md) | Detailed run-of-show for **Scenario 1: Conversational Root Cause Analysis** — mock graph, prompt, agent steps, speaker notes, failure-mode rehearsal. |
 | [`demo-scenario-5-script.md`](./demo-scenario-5-script.md) | Detailed run-of-show for **Scenario 5: Natural-Language Query Builder** — the "anyone on the ops team can ask graph questions in English" demo. |
+| [`demo-scenario-8-script.md`](./demo-scenario-8-script.md) | Detailed run-of-show for **Scenario 8: Trust, But Verify** — the agent's aggregate answer is statistically correct but operationally misleading; one visual operation on the canvas catches what the text summary hides. |
 | [`medium-article-draft.md`](./medium-article-draft.md) | Draft follow-up Medium article walking readers through scenarios 1 and 5 in narrative form. |
+| [`medium-article-verify-draft.md`](./medium-article-verify-draft.md) | Draft Medium article focused on **Scenario 8** — answers *"why do I still need the canvas if the agent can answer me?"* Screenshot placeholders to be filled in from a real run. |
 
 ## Schema (shared by all demos)
 
@@ -24,7 +26,7 @@ The Spanner Graph schema introduced in the original article:
 
 Each demo script seeds a small, deterministic slice of this schema so the demo is reproducible on stage.
 
-## The seven scenarios at a glance
+## The eight scenarios at a glance
 
 1. **Conversational Root Cause Analysis** — *"Why did cell C-4471 start dropping calls at 9:15?"* → causal explanation in seconds. ([script](./demo-scenario-1-script.md))
 2. **Correlated Multi-Site Failure Detection** — cluster the night's incidents by shared root cause.
@@ -33,6 +35,7 @@ Each demo script seeds a small, deterministic slice of this schema so the demo i
 5. **Natural-Language Query Builder** — replace GQL writing with English. ([script](./demo-scenario-5-script.md))
 6. **Investigation → Grovebook Dashboard** — every ad-hoc investigation becomes a reusable runbook.
 7. **Maintenance & Decommission Recommender** — ranked shortlist of cells for hardware refresh.
+8. **Trust, But Verify** — the agent's aggregate answer says the upgrade succeeded; one visual operation on the canvas reveals the 6-cell hot spot the aggregate hides. Answers *"if the agent gives me the answer, why do I still need the canvas?"* ([script](./demo-scenario-8-script.md))
 
 See [`demo-scenarios.md`](./demo-scenarios.md) for the full breakdown and recommended demo order.
 

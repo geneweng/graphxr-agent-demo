@@ -118,6 +118,26 @@ The goal of every demo: show the agent collapsing a multi-step, judgment-heavy i
 
 ---
 
+## 8. Trust, But Verify: Visual Verification of an Agent Answer
+
+**Analyst prompt:** *"Did last night's DEV-300 transport upgrade succeed? Are call-drop KPIs back to normal?"*
+
+**Manual workflow today**
+- The analyst either trusts the dashboard's aggregate KPI (and occasionally gets burned by a hidden hot spot) or hand-pivots through per-cell tables looking for outliers.
+
+**Agent does**
+- Computes the aggregate honestly: fleet `drop_rate` improved 27%, statistically significant. Recommends closing the change ticket.
+- The agent's answer is **mathematically correct and operationally misleading.** A small cluster of 6 cells got *worse* overnight (rerouted onto an undersized backup transport), but they're invisible in the aggregate.
+
+**The visualization beat — the actual point of the scenario**
+- Manager clicks *"color cells by drop_rate"*. GraphXR lays out 60 cells under their parent eNodeBs and upstream devices, on a green→red gradient.
+- A tight cluster of 6 red cells under one `Device` (`DEV-301`, the backup transport) is impossible to miss in two seconds.
+- The manager catches the issue the agent didn't think to check, asks one follow-up, and gets the *real* root cause: failback was disabled by the change ticket, and the backup transport was undersized for sustained load.
+
+**Why it lands:** answers the unspoken customer objection — *"if the agent gives me the answer, why do I still need the canvas?"* Coding has a test suite. Analytics has the data, and the data is too big to read. Visualization is how a human verifies. The agent makes getting answers fast; the canvas makes trusting them fast. ([script](./demo-scenario-8-script.md))
+
+---
+
 ## Suggested Demo Order
 
 For a 15-minute live demo, run **1 → 5 → 2 → 6** in sequence:
@@ -125,5 +145,7 @@ For a 15-minute live demo, run **1 → 5 → 2 → 6** in sequence:
 2. (NL query) shows accessibility,
 3. (correlation) shows scale,
 4. (Grovebook) shows the durable artifact the customer takes home.
+
+For a 20-minute demo or any audience that includes a regulated-industry / risk-aware buyer, append **8** as the closer — it answers the *"why do I still need GraphXR if the agent can just answer me?"* objection while the agent's wins are still fresh.
 
 Scenarios 3, 4, and 7 are stronger for a follow-up exec conversation about ROI.
